@@ -3,7 +3,7 @@
 ### About
 Apple Music Feed is an Android application that displays the current top albums on Apple Music.
 
-The app is written in Kotlin, and uses the [Apple Music RSS feed](https://rss.itunes.apple.com/en-us) to fetch data about current top albums on Apple Music. More information on that can be found in the `wiki yet to be made` wiki.
+The app is written in Kotlin, and uses the [Apple Music RSS feed](https://rss.itunes.apple.com/en-us) to fetch data about current top albums on Apple Music. More information on that can be found in the [Fetching Album Data](https://github.com/coped/apple-music-feed/wiki/Fetching-Album-Data) wiki page.
 
 ### Setting up locally
 If you'd like to download this project and play around with it locally on your machine, follow these steps (be sure to have [Android Studio installed](https://developer.android.com/studio/install)):
