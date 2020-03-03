@@ -24,13 +24,18 @@ This `sendRequest()` function takes in a URL object that corresponds with the RS
 ```
 ... this response being a JSON-formatted string that contains all necessary information about the current top albums on Apple Music.
 
-We then take this string, parse its contents into a more workable data type, and store our album data into a variable with this signature:
+We then take this string, parse its contents into a more workable data type, and store our album data into a variable `mAlbumList` with this signature:
 ```kotlin
+...
 private lateinit var mAlbumList: List<Map<String, String>>
+...
 ```
 Our variable `mAlbumList` is a list of maps, where each element within the list is a map that corresponds to a specific album, and the key-value pairs within that map correspond to various attributes of that album. For visual:
 ```kotlin
-println(mAlbumList)
+fun printAlbumList() {
+  println(mAlbumList)
+}
+
 /* 
 [
   {
@@ -38,5 +43,12 @@ println(mAlbumList)
     id=1496639180,
     releaseDate=2020-02-14,
     name=Changes,
+    copyright=℗ 2020 Def Jam Recordings, a division of UMG Recordings, Inc.,
+    artworkUrl=https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/49/c1/04/49c10497-421b-5480-0e88-2b1b9c7b038c/20UMGIM03126.rgb.jpg/200x200bb.png,
+    genres=Pop, Music
+  },
+  {
+    artistName=Lil Baby, 
+    id=1499567361,
     ... 
 */
