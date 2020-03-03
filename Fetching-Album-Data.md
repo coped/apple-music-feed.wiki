@@ -1,3 +1,42 @@
 ### About
 
 This wiki page provides an overview on how the Apple Music Feed application fetches album data from Apple Music.
+
+### Fetching and Parsing
+Apple Music Feed uses [Square's OkHttp](https://square.github.io/okhttp/) as an HTTP client to perform GET requests to, and receive JSON formatted responses from, the RSS Feed endpoint. The specific implementation can be found below:
+
+```kotlin
+// app/src/main/java/com.example.applemusicfeed/MainActivity.kt
+private fun sendRequest(url: URL): String {
+    val client = OkHttpClient()
+    val request: Request = Request.Builder()
+        .url(url)
+        .build()
+    val response: Response = client.newCall(request).execute()
+    return response.body!!.string()
+}
+```
+
+This `sendRequest()` function takes in a URL object that corresponds with the RSS Feed endpoint, builds a GET request for that endpoint, and returns the response as a string. Ideally, we would receive a response such as:
+
+```bash
+... "results":[{"artistName":"Justin Bieber","id":"1496639180","releaseDate":"2020-02-14","name":"Changes","kind":"album","copyright"...
+```
+... this response being a JSON-formatted string that contains all necessary information about the current top albums on Apple Music.
+
+We then take this string, parse its contents into a more workable data type, and store our album data into a variable with this signature:
+```kotlin
+private lateinit var mAlbumList: List<Map<String, String>>
+```
+Our variable `mAlbumList` is a list of maps, where each element within the list is a map that corresponds to a specific album, and the key-value pairs within that map correspond to various attributes of that album. For visual:
+```kotlin
+println(mAlbumList)
+/* 
+[
+  {
+    artistName=Justin Bieber,
+    id=1496639180,
+    releaseDate=2020-02-14,
+    name=Changes,
+    ... 
+*/
