@@ -1,8 +1,8 @@
-### About
+## About
 
 This wiki page provides an overview on how the Apple Music Feed application fetches album data from Apple Music.
 
-### Fetching and Parsing
+## Fetching and parsing
 Apple Music Feed uses [Square's OkHttp](https://square.github.io/okhttp/) as an HTTP client to perform GET requests to, and receive JSON formatted responses from, the RSS Feed endpoint. The specific implementation can be found below:
 
 ```kotlin
@@ -30,6 +30,9 @@ We then take this string, parse its contents into a more workable data type, and
 private lateinit var mAlbumList: List<Map<String, String>>
 ...
 ```
+
+* **Note**: The function responsible for parsing our response can be found [here](https://github.com/coped/apple-music-feed/blob/ad2fe60f4d79f50f158dd1fde5c7ea890e63e355/app/src/main/java/com/example/applemusicfeed/MainActivity.kt#L26)
+
 Our variable `mAlbumList` is a list of maps, where each element within the list is a map that corresponds to a specific album, and the key-value pairs within that map correspond to various attributes of that album. For visual:
 ```kotlin
 fun printAlbumList() {
@@ -52,3 +55,29 @@ fun printAlbumList() {
     id=1499567361,
     ... 
 */
+```
+
+## Dealing with asynchronous requests
+We define the logic responsible for performing asynchronous HTTP requests within an inner class `GetAlbums`, which subclasses `AsyncTask`. 
+```kotlin
+// app/src/main/java/com.example.applemusicfeed/MainActivity.kt
+class MainActivity : AppCompatActivity() {
+...
+  private inner class GetAlbums : AsyncTask<String, Void, String>() {
+  ...
+```
+By doing so, we can override functions provided to us from `AsyncTask` that allow us to defer network
+requests to a background thread, so as to not block the main UI thread with *relatively* slow network operations, and keep the user experience fluid.
+
+In our `GetAlbums` class, we implement three methods provided to us from `AsyncTask`
+1. `onPreExecute()`
+2. `doInBackground()`
+3. `onPostExecute()`
+
+... something something something
+
+In doing this, performing an asynchronous HTTP request is as simple as calling
+```kotlin
+GetAlbums().execute(topAlbumsUrl(explicit = false))
+```
+... where `topAlbumsUrl(explicit = false)` is a function that returns the correct RSS Feed endpoint for the top, non-explicit albums on Apple Music.
