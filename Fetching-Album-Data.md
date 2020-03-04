@@ -26,12 +26,13 @@ This `sendRequest()` function takes in a URL object that corresponds with the RS
 
 We then take this string, parse its contents into a more workable data type, and store our album data into a variable `mAlbumList` with this signature:
 ```kotlin
+// app/src/main/java/com.example.applemusicfeed/MainActivity.kt
 ...
 private lateinit var mAlbumList: List<Map<String, String>>
 ...
 ```
 
-* **Note**: The function responsible for parsing our response can be found [here](https://github.com/coped/apple-music-feed/blob/ad2fe60f4d79f50f158dd1fde5c7ea890e63e355/app/src/main/java/com/example/applemusicfeed/MainActivity.kt#L26)
+* **Note**: The function responsible for parsing the response can be found [here](https://github.com/coped/apple-music-feed/blob/ad2fe60f4d79f50f158dd1fde5c7ea890e63e355/app/src/main/java/com/example/applemusicfeed/MainActivity.kt#L26)
 
 Our variable `mAlbumList` is a list of maps, where each element within the list is a map that corresponds to a specific album, and the key-value pairs within that map correspond to various attributes of that album. For visual:
 ```kotlin
@@ -81,7 +82,7 @@ We use these three methods from `AsyncTask` to designate three main purposes to 
 2. Fetch, parse, and store album data as a property of MainActivity (named `mAlbumList`) asynchronously using `doInBackground()`.
 3. Use the newly available data in `mAlbumList` to build the view for MainActvity (or display an error message if anything went wrong) upon completion of the asynchronous task using `onPostExecute()`.
 
-In doing this, performing an asynchronous HTTP request and building a view for our MainActivity based upon the response is as easy as calling
+By implementing the `GetAlbums` class in this way, performing an asynchronous HTTP request and building a view for our MainActivity based upon the response is as easy as calling
 ```kotlin
 GetAlbums().execute(topAlbumsUrl(explicit = false))
 ```
