@@ -69,15 +69,21 @@ class MainActivity : AppCompatActivity() {
 By doing so, we can override functions provided to us from `AsyncTask` that allow us to defer network
 requests to a background thread, so as to not block the main UI thread with *relatively* slow network operations, and keep the user experience fluid.
 
-In our `GetAlbums` class, we implement three methods provided to us from `AsyncTask`
-1. `onPreExecute()`
-2. `doInBackground()`
-3. `onPostExecute()`
+In our `GetAlbums` class, we implement three methods provided to us from `AsyncTask`:
 
-... something something something
+1. `onPreExecute()` - Code defined here is invoked on the main thread before the asynchronous task.
+2. `doInBackground()` - This is the asynchronous task. Code defined here is invoked on a background thread. The result of this step is passed as an argument to `onPostExecute()`.
+3. `onPostExecute()` - Code defined here is invoked on the main thread only upon completion of the asynchronous task.
 
-In doing this, performing an asynchronous HTTP request is as simple as calling
+We use these three methods from `AsyncTask` to designate three main purposes to our `GetAlbums` class:
+
+1. Show a loading message in a snackbar to let the user know something is happening in the background using `onPreExecute()`.
+2. Fetch, parse, and store album data as a property of MainActivity (named `mAlbumList`) asynchronously using `doInBackground()`.
+3. Use the newly available data in `mAlbumList` to build the view for MainActvity (or display an error message if anything went wrong) upon completion of the asynchronous task using `onPostExecute()`.
+
+In doing this, performing an asynchronous HTTP request and building a view for our MainActivity based upon the response is as easy as calling
 ```kotlin
 GetAlbums().execute(topAlbumsUrl(explicit = false))
 ```
-... where `topAlbumsUrl(explicit = false)` is a function that returns the correct RSS Feed endpoint for the top, non-explicit albums on Apple Music.
+within the `onCreate()` method of MainActivity. 
+* `topAlbumsUrl(explicit = false)` is a function that returns the correct RSS Feed endpoint for the top, non-explicit albums on Apple Music.
