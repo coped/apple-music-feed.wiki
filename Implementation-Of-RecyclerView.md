@@ -1,6 +1,8 @@
 ## About
 This page provides an overview of how `RecyclerView` is used in Apple Music Feed. For more information on the `RecyclerView` widget, visit the Android Developer's documentation on [creating a list with RecyclerView](https://developer.android.com/guide/topics/ui/layout/recyclerview)
 
+**This wiki page is still a work in progress**
+
 ## Implementation
 A RecyclerView is used to display a scrolling grid of album items in MainActivity. To do this, it requires two components:
 1. An adapter
