@@ -24,17 +24,16 @@ This `sendRequest()` function takes in a URL object that corresponds with the RS
 ```
 ... this response being a JSON-formatted string that contains all necessary information about the current top albums on Apple Music.
 
-We then take this string, parse its contents into a more workable data type, and store our album data into a variable `mAlbumList` with this signature:
+We then take this string, parse its contents into a more suitable data type, and store our album data into a variable `mAlbumList` with this signature:
 ```kotlin
 // app/src/main/java/com.example.applemusicfeed/MainActivity.kt
 ...
-private lateinit var mAlbumList: List<Map<String, String>>
+private lateinit var mAlbumList: List<Album>
 ...
 ```
 
-* **Note**: The function responsible for parsing the response can be found [here](https://github.com/coped/apple-music-feed/blob/ad2fe60f4d79f50f158dd1fde5c7ea890e63e355/app/src/main/java/com/example/applemusicfeed/MainActivity.kt#L26)
 
-Our variable `mAlbumList` is a list of maps, where each element within the list is a map that corresponds to a specific album, and the key-value pairs within that map correspond to various attributes of that album. For visual:
+Our variable `mAlbumList` is a `List` collection of `Album` data class instances, where each instance in the collection represents a specific album, and the properties of each instance correspond to various attributes of that album. For visual:
 ```kotlin
 fun printAlbumList() {
   println(mAlbumList)
@@ -42,19 +41,22 @@ fun printAlbumList() {
 
 /* 
 [
-  {
-    artistName=Justin Bieber,
-    id=1496639180,
-    releaseDate=2020-02-14,
-    name=Changes,
-    copyright=℗ 2020 Def Jam Recordings, a division of UMG Recordings, Inc.,
-    artworkUrl=https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/49/c1/04/49c10497-421b-5480-0e88-2b1b9c7b038c/20UMGIM03126.rgb.jpg/200x200bb.png,
-    genres=Pop, Music
-  },
-  {
+  Album(
+    name=Changes, 
+    artistName=Justin Bieber, 
+    artworkUrl=https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/49/c1/04/49c10497-421b-5480-0e88-2b1b9c7b038c/20UMGIM03126.rgb.jpg/200x200bb.png, 
+    copyright=℗ 2020 Def Jam Recordings, a division of UMG Recordings, Inc., 
+    genres=[Pop, Music], 
+    id=1496639180, 
+    releaseDate=2020-02-14
+  ), 
+  Album(
+    name=My Turn, 
     artistName=Lil Baby, 
-    id=1499567361,
-    ... 
+    artworkUrl=https://is4-ssl.mzstatic.com/image/thumb/Music113/v4/ec/d9/88/ecd988fa-cd08-4414-a81c-538041368907/20UMGIM04592.rgb.jpg/200x200bb.png, 
+    copyright=Quality Control Music/Motown Records; ℗ 2020 Quality Control Music, LLC, under exclusive license to UMG Recordings, Inc., 
+    genres=[Hip-Hop/Rap, Music],
+  ... 
 */
 ```
 
