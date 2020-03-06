@@ -11,11 +11,11 @@ A RecyclerView is used to display a scrolling grid of album items in MainActivit
 ### The adapter
 Android applications use adapters to establish a connection between data and View items. These adapters then use ViewHolders, which define the layout for an individual item within our RecyclerView grid.
 
-We define our own adapter as a class `AlbumListAdapter` that subclasses `RecyclerView.Adapter`. The adapter then uses a ViewHolder `AlbumViewHolder`, which we define as an inner class within `AlbumListAdapter`, and subclasses `RecyclerView.ViewHolder`. These classes have the following signature:
+We define our own adapter as a class `AlbumListAdapter` that subclasses `RecyclerView.Adapter`. The adapter then uses a ViewHolder `AlbumViewHolder`, which we define as an inner class within `AlbumListAdapter`, and subclasses `RecyclerView.ViewHolder`. These classes have the following signatures:
 
 ```kotlin
 // app/src/main/java/com/example/applemusicfeed/AlbumListAdapter.kt
-class AlbumListAdapter(context: Context, albumList: List<Map<String, String>>) :
+class AlbumListAdapter(context: Context, albumList: List<Album>) :
                                 RecyclerView.Adapter<AlbumListAdapter.AlbumViewHolder>() {
     ...
 
